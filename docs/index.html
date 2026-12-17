@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>ks-network | KeshavSoft</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08111f;
+      --panel: #111e31;
+      --line: #263750;
+      --text: #e5edf8;
+      --muted: #9eb1cb;
+      --cyan: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 75% 0%, #172d50 0, transparent 42%), var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--sans);
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(920px, calc(100% - 40px)); margin: auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid #ffffff14;
+    }
+    .brand { font: 700 14px var(--mono); color: var(--cyan); letter-spacing: .04em; }
+    .links { display: flex; gap: 18px; font-size: 14px; }
+    .hero { padding: 56px 0 32px; }
+    .eyebrow {
+      font: 700 11px var(--mono);
+      letter-spacing: .14em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      margin: 12px 0 14px;
+    }
+    .hero p { max-width: 680px; margin: 0; color: var(--muted); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      padding: 24px 0 40px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #14243a, #0d1829);
+      padding: 20px;
+    }
+    .card small { font: 700 11px var(--mono); letter-spacing: .12em; color: var(--cyan); }
+    .card h2 { margin: 8px 0 8px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    pre {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #070e1a;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      font: 13px/1.5 var(--mono);
+      color: #d8f5ff;
+    }
+    .footer {
+      border-top: 1px solid #ffffff14;
+      padding: 20px 0 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <span class="brand">ks-network</span>
+    <nav class="links">
+      <a href="https://pypi.org/project/ks-network/" target="_blank" rel="noopener">PyPI</a>
+      <a href="https://github.com/keshavsoft/python-ks-network" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">KeshavSoft · Python CLI</span>
+      <h1>Inspect Linux NetworkManager connections without the guesswork.</h1>
+      <p>
+        <strong>ks-network</strong> is a lightweight, zero-dependency Python CLI built for Linux and Raspberry Pi OS.
+        It wraps <code>nmcli</code> into clean, readable tables so you can inspect saved Ethernet, Wi-Fi, and loopback profiles in seconds.
+      </p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <small>QUICK START</small>
+        <h2>Run anywhere with uvx</h2>
+        <p>No global install needed—run directly from PyPI on any Linux host with <code>uv</code>.</p>
+        <pre>uvx ks-network connections
+uvx ks-network connections --type ethernet</pre>
+      </article>
+
+      <article class="card">
+        <small>ARCHITECTURE</small>
+        <h2>Versioned src/v1 layout</h2>
+        <p>
+          Implementations live in versioned packages (<code>src/ks_network/v1/</code>), while the top-level
+          <code>ks_network</code> entry point exposes only the latest stable version.
+        </p>
+        <pre>src/ks_network/
+├── __init__.py   # exposes v1
+├── cli.py        # delegates to v1.cli
+└── v1/
+    ├── cli.py
+    └── nmcli.py</pre>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">KeshavSoft · python-ks-network</div>
+  </footer>
+</body>
+</html>
